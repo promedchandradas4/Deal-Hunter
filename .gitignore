@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/
+storage/
+.pytest_cache/
+.gradio/
+_to_delete/
+.vscode/
+.idea/
+env.formatted.txt

@@ -1,0 +1,21 @@
+name: deal-hunter
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        INSTALL_ML: ${INSTALL_ML:-0}
+    # On EC2, set IMAGE to the ECR image and run `docker compose pull` instead of building
+    image: ${IMAGE:-deal-hunter:latest}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "8080"
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+    volumes:
+      - deal_data:/app/data
+
+volumes:
+  deal_data:
